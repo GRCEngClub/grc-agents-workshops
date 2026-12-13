@@ -1,0 +1,30 @@
+{
+  "policy": {
+    "allowPrefixes": [
+      "https://brindlow.example/",
+      "https://trust.brindlow.example",
+      "https://status.brindlow.example"
+    ],
+    "denyPatterns": [
+      ".internal.brindlow.example",
+      "admin.brindlow.example",
+      "localhost",
+      "127.0.0.1",
+      "docs.google.com",
+      "notion.",
+      "?token="
+    ],
+    "reviewPatterns": [
+      "?s="
+    ]
+  },
+  "recommended": [
+    { "url": "https://trust.brindlow.example", "useFor": "Any request for the SOC 2 report, pentest summary, or NDA-gated documents. The trust center is the only transfer path." },
+    { "url": "https://trust.brindlow.example/subprocessors", "useFor": "Subprocessor questions" },
+    { "url": "https://brindlow.example/security", "useFor": "Security overview, encryption, and program summary" },
+    { "url": "https://brindlow.example/legal/dpa", "useFor": "Data processing addendum" },
+    { "url": "https://brindlow.example/legal/privacy", "useFor": "Privacy policy" },
+    { "url": "https://brindlow.example/security/disclosure", "useFor": "Vulnerability disclosure program" },
+    { "url": "https://status.brindlow.example", "useFor": "Service availability and incident history" }
+  ]
+}

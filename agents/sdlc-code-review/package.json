@@ -1,0 +1,24 @@
+{
+  "name": "grc-sdlc-code-review",
+  "private": true,
+  "type": "module",
+  "description": "AI code review template for SDLC change control (SOC 2 CC8.1) on @grok/agent-sdk: deterministic diff checks, confined workspace sandbox, GitHub PR channel, approval-gated review record, and companion BUGBOT.md rules.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "agent-sdk serve --dir . --dev",
+    "validate": "agent-sdk validate --dir .",
+    "info": "agent-sdk info --dir .",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test \"bot/**/*.test.ts\"",
+    "eval": "agent-sdk eval --dir ."
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.10",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

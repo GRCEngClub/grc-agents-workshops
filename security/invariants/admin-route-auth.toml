@@ -1,0 +1,28 @@
+# Security invariant: Admin & privileged route authorization.
+
+[[invariant]]
+id = "admin-routes-require-auth"
+title = "Every /admin route verifies admin authorization before reading input"
+severity = "high"
+mode = "enforce"
+owner = "appsec"
+applies_to = ["services/**/routes/admin/**/*.ts", "apps/**/api/admin/**/*.ts"]
+body = '''
+## What must hold
+Every route handler under an /admin path verifies both caller authentication
+and an explicit admin role or permission check (for example requireAdmin(req))
+before parsing untrusted request bodies, querying sensitive records, or
+mutating state.
+
+## Violations
+- An /admin route handler that parses req.json() or queries the database
+  before checking admin authorization
+- Relying only on a client-supplied header (such as X-Is-Admin: true) or UI
+  route hiding instead of server-side session verification
+- Checking authentication (logged-in user) without verifying the admin role
+
+## Non-violations
+- Routes mounted behind a router-level requireAdmin() middleware applied to
+  every child path in the same file
+- Public health endpoints (/healthz, /readyz) outside /admin
+'''

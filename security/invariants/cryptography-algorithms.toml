@@ -1,0 +1,38 @@
+# Security invariant: Explicit approved cryptographic algorithms.
+# Names exact algorithms rather than vague "weak crypto" phrasing so both
+# humans and LLM code reviewers apply the rule consistently.
+
+[[invariant]]
+id = "explicit-approved-cryptography"
+title = "Use approved cryptographic algorithms; forbid MD5, SHA-1, RC4, DES, and ECB"
+severity = "high"
+mode = "enforce"
+owner = "appsec"
+applies_to = ["agents/**/*.ts", "templates/**/*.ts", "services/**/*.ts", "company/**/*.ts", "scripts/**/*.mjs"]
+body = '''
+## What must hold
+1. Symmetric encryption uses authenticated modes only: AES-256-GCM or
+   ChaCha20-Poly1305 with unique nonces.
+2. Cryptographic digests and HMACs use SHA-256, SHA-384, or SHA-512.
+3. Password hashing uses Argon2id or scrypt with per-password random salts.
+4. Digital signatures use Ed25519 or ECDSA P-256 / P-384 (or RSA-PSS >= 2048).
+5. Random tokens and keys come from crypto.randomBytes or crypto.getRandomValues.
+
+## Violations
+- Calling MD5, SHA-1, RC4, DES, 3DES, Blowfish, or AES-ECB for security,
+  integrity, signing, or credential hashing
+- Using Math.random() to generate tokens, session IDs, nonces, or CSRF values
+- Hardcoding a static IV or nonce with AES-GCM or ChaCha20-Poly1305
+
+## Non-violations
+- Non-cryptographic hash functions (such as xxhash or FNV) used strictly for
+  in-memory cache sharding or hash tables with no security boundary
+- External protocol headers explicitly covered by an unexpired exception
+'''
+
+[[invariant.exception]]
+id = "legacy-s3-content-md5-header"
+paths = ["company/legacy/checksum.ts"]
+line = "createHash(\"md5\")"
+expires = "2027-03-31"
+reason = "Third-party object upload API still requires Content-MD5 header; migrating to SHA-256 checksums in Q1 2027."

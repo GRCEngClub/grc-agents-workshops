@@ -1,0 +1,26 @@
+# Security invariant: Gradual TLS / encryption-in-transit rollout (shadow example).
+
+[[invariant]]
+id = "tls-rollout-staged-one-prod-resource"
+title = "TLS listener rollouts validate non-prod first and flip one prod resource per PR"
+severity = "medium"
+mode = "shadow"
+owner = "infra-sec"
+applies_to = ["infra/**/*.tf", "terraform/**/*.tf"]
+body = '''
+## What must hold
+Changes enabling strict TLS, mTLS, or minimum cipher policies on production
+load balancers or ingress listeners validate in staging/non-production first
+and modify at most one production listener or cluster per pull request so
+blast radius stays bounded and rollback stays single-step.
+
+## Violations
+- Flipping strict TLS or mTLS flags across multiple production listeners or
+  regions in a single Terraform apply
+- Enabling breaking TLS settings in production without an equivalent staging
+  or non-production configuration change
+
+## Non-violations
+- Updating TLS settings across non-production / dev / staging environments
+- Additive certificate rotations that preserve existing accepted protocols
+'''

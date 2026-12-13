@@ -1,0 +1,34 @@
+{
+  "name": "grc-agents-workshops",
+  "private": true,
+  "type": "module",
+  "description": "Decks and runnable code from the GRC Engineering Club live sessions on building GRC agents: security questionnaires and vendor due diligence (Dec 9, 2026) and AI code review in the SDLC (Dec 10, 2026).",
+  "license": "MIT",
+  "workspaces": [
+    "agents/*",
+    "templates/*"
+  ],
+  "scripts": {
+    "dev": "agent-sdk serve --dir agents --dev",
+    "validate": "npm run validate --workspaces",
+    "info": "agent-sdk info --dir agents",
+    "check": "npm run check --workspaces && tsc --noEmit -p tests",
+    "test": "npm test --workspaces && node --test \"scripts/*.test.mjs\" && npm run test:integration",
+    "test:integration": "node --import tsx --test --test-timeout=30000 \"tests/**/*.test.ts\"",
+    "eval": "npm run eval --workspaces --if-present",
+    "safety-sweep": "node scripts/safety-sweep.mjs",
+    "check:invariants": "node --import tsx scripts/check-invariants.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "@grok/agent-sdk": "^0.7.10",
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "undici": "6.29.2"
+  }
+}

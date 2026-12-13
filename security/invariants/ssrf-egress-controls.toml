@@ -1,0 +1,29 @@
+# Security invariant: SSRF and outbound network egress hardening.
+
+[[invariant]]
+id = "outbound-fetches-block-ssrf"
+title = "External fetches enforce HTTPS public DNS, validate redirects, and cap bodies"
+severity = "high"
+mode = "enforce"
+owner = "appsec"
+applies_to = ["agents/**/bot/lib/*.ts", "agents/**/bot/tools/*.ts", "templates/**/bot/**/*.ts"]
+body = '''
+## What must hold
+Any tool or helper fetching an external URL (especially URLs derived from
+user, vendor, or model input) enforces:
+1. HTTPS scheme on a public DNS hostname (refuses plain http://, localhost,
+   raw IPv4/IPv6 literals, and cloud metadata IPs like 169.254.169.254).
+2. Manual redirect handling that re-validates every hop and caps redirect depth.
+3. Explicit response byte limits and Content-Type validation before passing
+   data into model context.
+4. Every live outbound host declared in hosting.egressDomains.
+
+## Violations
+- Calling fetch(userSuppliedUrl) directly with default redirect: "follow"
+- Passing plain http:// endpoints for non-localhost external APIs
+- Streaming unbounded HTML or binary error bodies back to the LLM
+
+## Non-violations
+- Loopback http://127.0.0.1 test servers inside *.test.ts unit or integration tests
+- Calls routed through the tested public-fetch.ts helper with egress parity tests
+'''

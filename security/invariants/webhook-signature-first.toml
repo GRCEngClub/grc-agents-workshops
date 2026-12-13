@@ -1,0 +1,29 @@
+# Security invariant: Inbound webhook signature verification.
+
+[[invariant]]
+id = "webhooks-verify-signature-first"
+title = "Webhook handlers verify signatures with constant-time compare before parsing"
+severity = "high"
+mode = "enforce"
+owner = "appsec"
+applies_to = ["services/**/webhooks/**/*.ts", "agents/**/channels/*.ts"]
+body = '''
+## What must hold
+Every HTTP webhook handler verifies the raw request body signature against a
+named secret using crypto.timingSafeEqual (and checks replay timestamp windows
+where supported) before parsing JSON, logging untrusted payloads, or
+dispatching agent turns.
+
+## Violations
+- Parsing req.json() and acting on payload fields before verifying the
+  X-Hub-Signature-256 or provider HMAC header
+- Comparing expected and received signatures with === or !== instead of
+  crypto.timingSafeEqual
+- Reading a webhook secret from a literal string or allowing unsigned
+  non-loopback traffic in production mode
+
+## Non-violations
+- Managed event streams (such as cursorAccount: true) where the hosting
+  platform terminates and authenticates webhook delivery before dispatch
+- Explicitly gated loopback-only local --dev fixture replay routes
+'''

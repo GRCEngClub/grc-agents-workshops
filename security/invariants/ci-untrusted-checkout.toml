@@ -1,0 +1,29 @@
+# Security invariant: CI credential isolation from untrusted PR checkouts.
+
+[[invariant]]
+id = "ci-secrets-isolated-from-pr-code"
+title = "Credential-bearing CI jobs never run unreviewed scripts from PR checkouts"
+severity = "high"
+mode = "enforce"
+owner = "sec-infra"
+applies_to = [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+body = '''
+## What must hold
+1. Standard pull_request workflows declare minimal permissions (contents: read)
+   and do not expose deployment secrets, signing keys, or write tokens to
+   untrusted fork or PR code.
+2. Any workflow using pull_request_target or privileged credentials never
+   checks out and executes scripts, build hooks, or Makefiles from the PR head.
+3. Third-party GitHub Actions are pinned to full 40-character commit SHAs,
+   not mutable tags like @v4 or @main.
+
+## Violations
+- pull_request_target combined with actions/checkout ref: github.event.pull_request.head.sha
+  followed by npm install or running scripts from the checked-out PR
+- Unpinned action tags such as uses: actions/checkout@v4
+- Granting permissions: write-all on a PR validation workflow
+
+## Non-violations
+- Read-only PR CI workflows (permissions: contents: read) pinned by commit SHA
+- Post-merge workflows running solely on protected main commits
+'''

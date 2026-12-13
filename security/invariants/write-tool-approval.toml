@@ -1,0 +1,30 @@
+# Security invariant: Agent write-tool human approval gate (OWASP LLM03:2026).
+
+[[invariant]]
+id = "write-tools-require-approval"
+title = "Every write tool requires human approval and checks ctx.approvedBy"
+severity = "high"
+mode = "enforce"
+owner = "appsec"
+applies_to = ["agents/**/bot/tools/*.ts", "templates/**/bot/tools/*.ts"]
+body = '''
+## What must hold
+Every agent tool declared with effect = "write" sets needsApproval: true,
+verifies ctx.approvedBy inside execute() before mutating files, KV storage,
+or external APIs, and returns a dry-run stub when ctx.session.purpose === "eval".
+
+## Violations
+- A write tool omitting needsApproval: true
+- A write tool trusting a model-supplied approver name instead of ctx.approvedBy
+- A write tool executing side effects during eval sessions or direct CLI calls
+
+## Non-violations
+- Read-only tools (effect = "read")
+- Approval-gated writes covered by scripted tests in tests/approval-gate.test.ts
+'''
+
+[[invariant.exception]]
+id = "legacy-vendor-export-migration"
+paths = ["agents/vendor-intake/bot/tools/legacy_export.ts"]
+expires = "2027-06-30"
+reason = "Legacy batch export scheduled for migration to approval-gated write in Q2 2027."

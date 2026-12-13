@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "access-management",
+      "title": "Access Management",
+      "responseFile": "responses/access-management.md",
+      "keywords": ["sso", "saml", "scim", "mfa", "authentication", "password", "least privilege", "rbac", "audit log", "session", "provisioning", "deprovisioning", "access review"]
+    },
+    {
+      "id": "cryptography",
+      "title": "Cryptography",
+      "responseFile": "responses/cryptography.md",
+      "keywords": ["encryption", "encrypt", "at rest", "in transit", "tls", "aes", "key management", "kms", "customer-managed keys", "cmek", "byok", "hsm"]
+    },
+    {
+      "id": "vulnerability-management",
+      "title": "Vulnerability Management",
+      "responseFile": "responses/vulnerability-management.md",
+      "keywords": ["vulnerability", "cve", "patch", "remediation", "sla", "penetration test", "pentest", "bug bounty", "disclosure", "dependency", "sca", "open source scanning", "sbom"]
+    },
+    {
+      "id": "incident-response",
+      "title": "Incident Response",
+      "responseFile": "responses/incident-response.md",
+      "keywords": ["incident", "breach", "notification", "72 hours", "tabletop", "forensics", "security event", "on-call"]
+    },
+    {
+      "id": "privacy-and-data",
+      "title": "Privacy and Data Handling",
+      "responseFile": "responses/privacy-and-data.md",
+      "keywords": ["retention", "deletion", "data residency", "region", "subprocessor", "dpa", "gdpr", "privacy", "backup", "training data", "ai model"]
+    },
+    {
+      "id": "compliance",
+      "title": "Compliance and Assurance",
+      "responseFile": "responses/compliance.md",
+      "keywords": ["soc 2", "soc2", "iso 27001", "iso 27001:2022", "fedramp", "hipaa", "baa", "pci", "certification", "audit report", "trust center", "attestation", "compliance"]
+    }
+  ]
+}

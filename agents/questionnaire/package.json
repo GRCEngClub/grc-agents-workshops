@@ -1,0 +1,24 @@
+{
+  "name": "grc-questionnaire",
+  "private": true,
+  "type": "module",
+  "description": "Answers security questionnaire rows from a vetted knowledge base, cites only approved links, and never assumes a yes.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "agent-sdk serve --dir . --dev",
+    "validate": "agent-sdk validate --dir .",
+    "info": "agent-sdk info --dir .",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test \"bot/**/*.test.ts\"",
+    "eval": "agent-sdk eval --dir ."
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.10",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

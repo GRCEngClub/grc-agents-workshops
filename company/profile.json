@@ -1,0 +1,53 @@
+{
+  "name": "Brindlow Software, Inc.",
+  "shortName": "Brindlow",
+  "asOf": "2026-09-21",
+  "product": "Ledgerline, a cloud accounting platform for mid-market companies",
+  "domain": "brindlow.example",
+  "website": "https://brindlow.example",
+  "trustCenterUrl": "https://trust.brindlow.example",
+  "statusPageUrl": "https://status.brindlow.example",
+  "securityContact": "security@brindlow.example",
+  "vulnerabilityReports": "security-reports@brindlow.example",
+  "tprmMailbox": "tprm@brindlow.example",
+  "certifications": {
+    "held": [
+      {
+        "name": "SOC 2 Type II",
+        "scope": "Ledgerline platform",
+        "auditor": "an independent CPA firm",
+        "reportPeriodEnd": "2026-06-30",
+        "access": "Report available on the trust center under NDA"
+      },
+      {
+        "name": "ISO/IEC 27001:2022",
+        "scope": "Ledgerline platform and supporting corporate systems",
+        "certifiedOn": "2026-05-12",
+        "access": "Certificate public on the trust center"
+      }
+    ],
+    "notHeld": [
+      {
+        "name": "FedRAMP",
+        "position": "Brindlow is not FedRAMP authorized and is not pursuing authorization."
+      },
+      {
+        "name": "HIPAA BAA",
+        "position": "Brindlow does not sign Business Associate Agreements. Ledgerline is not designed for protected health information."
+      },
+      {
+        "name": "PCI DSS",
+        "position": "Cardholder data is handled by a PCI DSS certified payment processor. Brindlow completes SAQ-A annually."
+      }
+    ]
+  },
+  "owners": {
+    "grcLead": "GRC lead",
+    "securityOnCall": "security on-call",
+    "legal": "legal team",
+    "accountTeam": "account team"
+  },
+  "approvedTrustCenterPlatforms": [
+    "trust.brindlow.example"
+  ]
+}

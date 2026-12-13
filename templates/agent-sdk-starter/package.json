@@ -1,0 +1,24 @@
+{
+  "name": "grc-agent-sdk-starter",
+  "private": true,
+  "type": "module",
+  "description": "Minimal copy-paste @grok/agent-sdk template for building a new GRC agent: instructions + skill routing, deterministic policy helper with unit tests, approval-gated write tool, Slack channel, and smoke evals.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "agent-sdk serve --dir . --dev",
+    "validate": "agent-sdk validate --dir .",
+    "info": "agent-sdk info --dir .",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test \"bot/**/*.test.ts\"",
+    "eval": "agent-sdk eval --dir ."
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.10",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
